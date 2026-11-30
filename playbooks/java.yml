@@ -13,6 +13,7 @@
           - temurin@11
           - temurin@17
           - temurin@21
+          - temurin@25
         install_options: no-quarantine
         path: "{{ homebrew_prefix }}/bin"
 
