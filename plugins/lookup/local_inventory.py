@@ -31,6 +31,8 @@ class LookupModule(LookupBase):
         inventory = InventoryManager(loader=DataLoader(), sources=variables['inventory_file'])
 
         return [{
+            # Parsed by the inventory plugin of the same name, which applies the vars as host vars.
+            'plugin': 'romank8k.developer.local_inventory',
             'all': self._serialize_group(inventory.groups, inventory.groups['all'])
         }]
 
