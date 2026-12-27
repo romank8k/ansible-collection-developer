@@ -41,6 +41,15 @@ ansible-playbook -c local romank8k.developer.inventory.yml -i inventory/me.yml
 
 Run this again whenever the source file changes.
 
+A lookup that fails stops the playbook. On a machine where some lookups can't work (e.g. a secrets manager is not
+available), keep their templates and show a warning instead:
+
+```
+ansible-playbook -c local romank8k.developer.inventory.yml -i inventory/me.yml -e local_inventory_ignore_lookup_errors=true
+```
+
+A kept template is evaluated when a playbook uses the var, and only fails if it still can't be resolved.
+
 **Resolved secrets are written to the generated file in plain text.** Do not commit it, and restrict who can read it.
 
 ## `local_inventory` (inventory)

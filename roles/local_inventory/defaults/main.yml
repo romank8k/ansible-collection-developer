@@ -1,3 +1,6 @@
 ---
 
 local_inventory_name: local.yml
+
+# Keep the template of vars whose lookup fails (e.g. when a secrets manager is not available), instead of failing.
+local_inventory_ignore_lookup_errors: false
