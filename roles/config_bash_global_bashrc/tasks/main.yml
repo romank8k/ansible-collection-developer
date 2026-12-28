@@ -1,0 +1,12 @@
+---
+
+# Other roles insert their blocks after the marker, so insert before it to load the global definitions first.
+- name: Source global definitions from /etc/bashrc
+  blockinfile:
+    path: "{{ ansible_facts['user_dir'] }}/.bashrc"
+    marker: "# {mark} GLOBAL_BASHRC BLOCK"
+    insertbefore: "# Start Ansible Managed Blocks"
+    block: |
+      if [ -f /etc/bashrc ]; then
+        source /etc/bashrc
+      fi
