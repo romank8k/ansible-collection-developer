@@ -1,6 +1,7 @@
 ---
 
-- hosts: all
+# Set setup_hosts when importing this playbook to only set up the hosts that are used by the importing playbook.
+- hosts: "{{ setup_hosts | default('all') }}"
   tasks:
     - ansible.builtin.setup:
       register: setup
